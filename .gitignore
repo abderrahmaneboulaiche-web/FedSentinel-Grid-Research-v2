@@ -1,8 +1,13 @@
 # Raw / processed datasets (re-downloaded automatically by the notebook)
 data/
 *.zip
+*.tar.gz
 *.z01
 *.z02
+
+# Intermediate raw run JSONs & score arrays (aggregated in results/metrics/master_results.csv)
+results/runs/
+results/scores/
 
 # Python / Jupyter caches
 __pycache__/
