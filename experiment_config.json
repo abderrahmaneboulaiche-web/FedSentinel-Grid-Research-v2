@@ -1,0 +1,265 @@
+{
+  "note": "نسخة مرجعية تُنتجها خلية الإعدادات في الدفتر نفسه (results/configs/experiment_config_<MODE>.json عند التشغيل). الإعدادات المعتمدة لم تُغيَّر؛ FAST يستعمل Seed واحداً فقط (42) لتقليل الزمن.",
+  "approved_settings_unchanged": {
+    "NUM_CLIENTS": 5,
+    "FEDERATED_ALGORITHMS": [
+      "FedAvg",
+      "FedProx",
+      "SCAFFOLD",
+      "FedAdam"
+    ],
+    "PARTITIONS": [
+      "IID",
+      "NonIID"
+    ],
+    "RANDOM_SEEDS": [
+      42,
+      123,
+      2026
+    ]
+  },
+  "modes": {
+    "FAST": {
+      "effective_seeds": [
+        42
+      ],
+      "config": {
+        "window": 48,
+        "stride": 24,
+        "batch_size": 256,
+        "epochs": 2,
+        "patience": 2,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "contamination": 0.02,
+        "max_train_windows": 3000,
+        "max_eval_windows": 1000,
+        "uci_customers": 20,
+        "london_files": 2,
+        "london_customers": 20,
+        "max_days": 400,
+        "sgcc_customers": 2000,
+        "clf_epochs": 2,
+        "clf_patience": 6,
+        "topk": 3,
+        "n_boot": 50,
+        "datasets": [
+          "SGCC",
+          "UCI",
+          "London"
+        ],
+        "fed_datasets": [
+          "London",
+          "SGCC"
+        ],
+        "cv_models": [
+          "DenseAE",
+          "IsolationForest",
+          "RandomForest"
+        ],
+        "xd_models": [
+          "DenseAE",
+          "IsolationForest"
+        ],
+        "agent_model": "MambaAE"
+      },
+      "federated": {
+        "rounds": 2,
+        "local_epochs": 1,
+        "batch_size": 128,
+        "local_lr": 0.05,
+        "client_fraction": 1.0,
+        "prox_mu": 0.01,
+        "server_lr": {
+          "FedAvg": 1.0,
+          "FedProx": 1.0,
+          "SCAFFOLD": 1.0,
+          "FedAdam": 0.01,
+          "FedYogi": 0.01,
+          "FedAdagrad": 0.05,
+          "FedNova": 1.0,
+          "FedDyn": 1.0,
+          "FedBN": 1.0,
+          "Ditto": 1.0,
+          "FedDF": 1.0
+        },
+        "beta1": 0.9,
+        "beta2": 0.99,
+        "tau": 0.001,
+        "dyn_alpha": 0.01,
+        "ditto_lambda": 0.1,
+        "clip": 1.0,
+        "max_local_steps": 4,
+        "max_client_windows": 400,
+        "eval_windows": 500,
+        "distill_steps": 4,
+        "rf_trees_per_client": 10,
+        "if_trees_per_client": 10,
+        "noniid_alpha": 0.5
+      },
+      "run_flags": {
+        "central": true,
+        "fed_nn": true,
+        "fed_trees": true,
+        "ebm": true,
+        "cv": true,
+        "cross": true,
+        "personalization": true,
+        "robustness": true,
+        "privacy": true,
+        "ablation": true,
+        "agent": true
+      },
+      "extra_algorithms": [
+        "FedYogi",
+        "FedAdagrad",
+        "FedNova",
+        "FedDyn",
+        "FedBN",
+        "Ditto",
+        "FedDF",
+        "FedProto"
+      ],
+      "models": {
+        "neural": [
+          "MambaClassifier",
+          "DenseAE",
+          "LSTMAE",
+          "TCNAE",
+          "TransformerAE",
+          "TCNAttention",
+          "MambaAE",
+          "GaussianLatentEBM"
+        ],
+        "trees": [
+          "RandomForest",
+          "IsolationForest"
+        ]
+      }
+    },
+    "FULL": {
+      "effective_seeds": [
+        42,
+        123,
+        2026
+      ],
+      "config": {
+        "window": 48,
+        "stride": 24,
+        "batch_size": 256,
+        "epochs": 20,
+        "patience": 4,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "contamination": 0.02,
+        "max_train_windows": 60000,
+        "max_eval_windows": 20000,
+        "uci_customers": 150,
+        "london_files": 8,
+        "london_customers": 200,
+        "max_days": 730,
+        "sgcc_customers": 12000,
+        "clf_epochs": 25,
+        "clf_patience": 6,
+        "topk": 3,
+        "n_boot": 500,
+        "datasets": [
+          "SGCC",
+          "UCI",
+          "London"
+        ],
+        "fed_datasets": [
+          "SGCC",
+          "London"
+        ],
+        "cv_models": [
+          "DenseAE",
+          "TCNAE",
+          "MambaAE",
+          "IsolationForest",
+          "RandomForest"
+        ],
+        "xd_models": [
+          "DenseAE",
+          "TCNAE",
+          "MambaAE",
+          "IsolationForest"
+        ],
+        "agent_model": "MambaAE"
+      },
+      "federated": {
+        "rounds": 20,
+        "local_epochs": 1,
+        "batch_size": 128,
+        "local_lr": 0.05,
+        "client_fraction": 1.0,
+        "prox_mu": 0.01,
+        "server_lr": {
+          "FedAvg": 1.0,
+          "FedProx": 1.0,
+          "SCAFFOLD": 1.0,
+          "FedAdam": 0.01,
+          "FedYogi": 0.01,
+          "FedAdagrad": 0.05,
+          "FedNova": 1.0,
+          "FedDyn": 1.0,
+          "FedBN": 1.0,
+          "Ditto": 1.0,
+          "FedDF": 1.0
+        },
+        "beta1": 0.9,
+        "beta2": 0.99,
+        "tau": 0.001,
+        "dyn_alpha": 0.01,
+        "ditto_lambda": 0.1,
+        "clip": 1.0,
+        "max_local_steps": 200,
+        "max_client_windows": 6000,
+        "eval_windows": 2000,
+        "distill_steps": 40,
+        "rf_trees_per_client": 60,
+        "if_trees_per_client": 40,
+        "noniid_alpha": 0.5
+      },
+      "run_flags": {
+        "central": true,
+        "fed_nn": true,
+        "fed_trees": true,
+        "ebm": true,
+        "cv": true,
+        "cross": true,
+        "personalization": true,
+        "robustness": true,
+        "privacy": true,
+        "ablation": true,
+        "agent": true
+      },
+      "extra_algorithms": [
+        "FedYogi",
+        "FedAdagrad",
+        "FedNova",
+        "FedDyn",
+        "FedBN",
+        "Ditto",
+        "FedDF",
+        "FedProto"
+      ],
+      "models": {
+        "neural": [
+          "MambaClassifier",
+          "DenseAE",
+          "LSTMAE",
+          "TCNAE",
+          "TransformerAE",
+          "TCNAttention",
+          "MambaAE",
+          "GaussianLatentEBM"
+        ],
+        "trees": [
+          "RandomForest",
+          "IsolationForest"
+        ]
+      }
+    }
+  }
+}

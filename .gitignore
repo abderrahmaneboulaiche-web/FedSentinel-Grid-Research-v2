@@ -1,0 +1,12 @@
+# Raw / processed datasets (re-downloaded automatically by the notebook)
+data/
+*.zip
+*.z01
+*.z02
+
+# Python / Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
